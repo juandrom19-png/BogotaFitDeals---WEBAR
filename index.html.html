@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BogotaFitDeals | adidas Terrex en Realidad Aumentada</title>
+
+  <!-- model-viewer -->
+  <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+  </script>
+
+  <style>
+    :root {
+      --azul: #0b1f33;
+      --azul-claro: #163b5c;
+      --verde: #b7f000;
+      --blanco: #ffffff;
+      --gris: #f2f4f5;
+      --texto: #1c1c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--gris);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--azul);
+      color: var(--blanco);
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .marca {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .marca span {
+      color: var(--verde);
+    }
+
+    .feria {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+      color: var(--blanco);
+      padding: 55px 6% 35px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--verde);
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 20px;
+      font-size: 1.1rem;
+    }
+
+    .concepto {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--verde);
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px 20px 50px;
+    }
+
+    .producto {
+      background: var(--blanco);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
+    }
+
+    .producto h2 {
+      color: var(--azul);
+      margin-bottom: 8px;
+    }
+
+    .producto-intro {
+      margin-bottom: 20px;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 500px;
+      background: #eef1f3;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .ar-button {
+      background: var(--verde);
+      color: var(--azul);
+      border: none;
+      border-radius: 12px;
+      padding: 15px 24px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 15px;
+      width: 100%;
+    }
+
+    .ar-button:hover {
+      background: #d0ff45;
+    }
+
+    .seccion {
+      background: var(--blanco);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .seccion h2 {
+      color: var(--azul);
+      margin-bottom: 15px;
+    }
+
+    .beneficios {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .beneficio {
+      background: var(--gris);
+      border-left: 5px solid var(--verde);
+      padding: 18px;
+      border-radius: 10px;
+    }
+
+    .promocion {
+      background: var(--azul);
+      color: var(--blanco);
+      text-align: center;
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .promocion h2 {
+      color: var(--verde);
+      margin-bottom: 10px;
+    }
+
+    .botones {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .boton {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      transition: 0.2s;
+    }
+
+    .boton-compra {
+      background: var(--verde);
+      color: var(--azul);
+    }
+
+    .boton-whatsapp {
+      background: var(--azul);
+      color: var(--blanco);
+    }
+
+    .boton:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .qr {
+      text-align: center;
+      background: var(--blanco);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    #qrcode {
+      display: inline-block;
+      margin-top: 15px;
+    }
+
+    .qr small {
+      display: block;
+      margin-top: 12px;
+      color: #666;
+    }
+
+    footer {
+      background: var(--azul);
+      color: var(--blanco);
+      text-align: center;
+      padding: 25px 20px;
+    }
+
+    footer strong {
+      color: var(--verde);
+    }
+
+    @media (max-width: 700px) {
+      .beneficios,
+      .botones {
+        grid-template-columns: 1fr;
+      }
+
+      model-viewer {
+        height: 400px;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="marca">BogotaFit<span>Deals</span></div>
+    <div class="feria">Experiencia WebAR · Feria Comercial</div>
+  </header>
+
+  <section class="hero">
+    <h1>Explora. Descubre. <span>Muévete.</span></h1>
+
+    <p>
+      Descubre los adidas Terrex Anylander y explora el producto
+      en 3D y realidad aumentada desde tu celular.
+    </p>
+
+    <div class="concepto">
+      EXPERIENCIA DE REALIDAD AUMENTADA
+    </div>
+  </section>
+
+  <main>
+
+    <section class="producto">
+
+      <h2>adidas Terrex Anylander</h2>
+
+      <p class="producto-intro">
+        Tenis deportivos para hombre, pensados para caminata,
+        entrenamiento, gimnasio y uso diario.
+      </p>
+
+      <model-viewer
+        src="modelo.glb"
+        alt="Modelo 3D de adidas Terrex Anylander"
+        camera-controls
+        auto-rotate
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        shadow-intensity="1"
+        exposure="1">
+
+        <button
+          slot="ar-button"
+          class="ar-button">
+          Ver en mi espacio
+        </button>
+
+      </model-viewer>
+
+    </section>
+
+    <section class="seccion">
+
+      <h2>Explora el producto</h2>
+
+      <p>
+        Gira el modelo 3D para observar diferentes ángulos.
+        Cuando estés listo, utiliza
+        <strong>“Ver en mi espacio”</strong>
+        para probar la experiencia de realidad aumentada.
+      </p>
+
+      <div class="beneficios">
+
+        <div class="beneficio">
+          <strong>Visualización 3D</strong>
+          <br>
+          Explora el producto desde diferentes perspectivas.
+        </div>
+
+        <div class="beneficio">
+          <strong>Realidad aumentada</strong>
+          <br>
+          Proyecta el modelo sobre una superficie real.
+        </div>
+
+        <div class="beneficio">
+          <strong>Uso deportivo</strong>
+          <br>
+          Una opción orientada a actividad física y caminata.
+        </div>
+
+        <div class="beneficio">
+          <strong>Uso diario</strong>
+          <br>
+          Descubre una alternativa para complementar tu día.
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="promocion">
+
+      <h2>Recomendación especial</h2>
+
+      <p>
+        Descubre una recomendación especial de BogotaFitDeals
+        para tu próxima aventura.
+      </p>
+
+      <div class="botones">
+
+        <a
+          class="boton boton-compra"
+          href="https://www.amazon.com/-/es/Adidas-Terrex-Anylander-Zapatos-senderismo/dp/B0F2GQSBPG/"
+          target="_blank"
+          rel="noopener noreferrer">
+          Comprar producto
+        </a>
+
+        <a
+          class="boton boton-whatsapp"
+          href="https://wa.me/"
+          target="_blank"
+          rel="noopener noreferrer">
+          Hablar por WhatsApp
+        </a>
+
+      </div>
+
+    </section>
+
+    <section class="qr">
+
+      <h2>Comparte la experiencia</h2>
+
+      <p>
+        Escanea este código QR desde tu celular para acceder
+        a la experiencia WebAR.
+      </p>
+
+      <div id="qrcode"></div>
+
+      <small>
+        El código QR utilizará la URL pública de GitHub Pages
+        cuando la experiencia sea publicada.
+      </small>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      <strong>BogotaFitDeals</strong> · Experiencia WebAR
+    </p>
+
+    <p>
+      Producto de marca externa promocionado mediante marketing de afiliados.
+    </p>
+  </footer>
+
+  <!-- Generador de QR -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+  <script>
+    const urlExperiencia = window.location.href;
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: urlExperiencia,
+      width: 180,
+      height: 180,
+      colorDark: "#0b1f33",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+
+</body>
+</html>
